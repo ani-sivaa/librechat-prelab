@@ -1,0 +1,45 @@
+# Environment variables (contains API keys - never commit!)
+.env
+.env.local
+.env.production
+
+# INSTRUCTOR FILES - Hide completed examples and guides from students
+librechat-working-completed.yaml
+PRELAB-COMPLETE-GUIDE.md
+TASK-4-WEB-SEARCH-GUIDE.md
+.claude/
+
+# Database files (generated when running)
+data/
+*.db
+*.sqlite
+
+# Logs (generated when running)
+logs/
+*.log
+
+# Uploads (generated when running)
+uploads/
+images/
+
+# Node modules (if any)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Docker volumes
+volumes/
+
+# Temporary files
+tmp/
+temp/
+
+# Cache
+.cache/
+*.cache

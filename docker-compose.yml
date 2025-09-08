@@ -1,0 +1,61 @@
+# LibreChat Prelab - Minimal Docker Compose Configuration
+# Simple, working setup for students to modify and learn from
+
+version: '3.8'
+
+services:
+  # =================================================================
+  # MongoDB Database - Essential for storing conversations
+  # =================================================================
+  mongodb:
+    container_name: librechat-mongodb
+    image: mongo:6.0
+    restart: unless-stopped
+    volumes:
+      - ./data:/data/db  # Persist data locally
+    ports:
+      - "27017:27017"
+    command: mongod --noauth  # No authentication for simplicity
+    networks:
+      - librechat
+
+  # =================================================================
+  # LibreChat Application - Main chat interface
+  # =================================================================
+  api:
+    container_name: librechat-api
+    image: ghcr.io/danny-avila/librechat:latest
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    ports:
+      - "3080:3080"  # Access at http://localhost:3080
+    env_file:
+      - .env  # Load your environment variables
+    environment:
+      # Database connection
+      MONGO_URI: mongodb://mongodb:27017/LibreChat
+      # Server settings
+      HOST: 0.0.0.0
+      PORT: 3080
+      NODE_ENV: production
+      # Pass through all environment variables
+      JWT_SECRET: "${JWT_SECRET}"
+      JWT_REFRESH_SECRET: "${JWT_REFRESH_SECRET}"
+      GOOGLE_API_KEY: "${GOOGLE_API_KEY}"
+    volumes:
+      # IMPORTANT: Mount your configuration file here
+      - ./librechat.yaml:/app/librechat.yaml
+      # Optional: Custom images/uploads
+      - ./uploads:/app/client/public/images
+      # Optional: Application logs for debugging
+      - ./logs:/app/api/logs
+    networks:
+      - librechat
+
+# =================================================================
+# Network Configuration
+# =================================================================
+networks:
+  librechat:
+    driver: bridge

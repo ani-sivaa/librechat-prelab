@@ -1,0 +1,159 @@
+# LibreChat Configuration for Customization Prelab
+# Students will modify this file to complete all 4 tasks
+# Restart with 'docker compose restart' after making changes
+
+version: 1.2.8
+cache: true
+
+# =================================================================
+# TASK 1: MODEL SELECTION CONTROL
+# TODO: Students modify this section to control available models
+# =================================================================
+endpoints:
+  google:
+    # Get free API key from: https://ai.google.dev/
+    apiKey: "${GOOGLE_KEY}"
+    models:
+      # TODO: Modify this list to control which models appear in the UI
+      # Available Gemini models (free tier):
+      # - gemini-1.5-flash (fast, efficient, good for most tasks)
+      # - gemini-1.5-pro (more capable, higher quality)
+      # - gemini-1.0-pro (legacy, reliable)
+      default: ["gemini-1.5-flash", "gemini-1.5-pro"]
+    
+    # TODO: Uncomment and modify to add custom model endpoints
+    # customModels:
+    #   - model: "gemini-1.5-flash"
+    #     displayName: "Flash (Custom Name)"
+    #     maxContextTokens: 1048576
+    #   - model: "gemini-1.5-pro" 
+    #     displayName: "Pro (Custom Name)"
+    #     maxContextTokens: 2097152
+
+  # TODO: Add Groq custom endpoint for fast reasoning models
+  # Uncomment and customize this Groq configuration:
+  # custom:
+  #   - name: "groq"
+  #     apiKey: "${GROQ_API}"
+  #     baseURL: "https://api.groq.com/openai/v1"
+  #     models:
+  #       default: ["llama-3.1-70b-versatile", "llama-3.1-8b-instant", "mixtral-8x7b-32768"]
+  #       fetch: false
+  #     titleConvo: true
+  #     titleModel: "llama-3.1-8b-instant"
+  #     modelDisplayLabel: "Groq"
+
+# =================================================================  
+# TASK 3: UI CUSTOMIZATION AND PERSONALITY CONTROL
+# TODO: Students modify interface settings and add custom branding
+# =================================================================
+interface:
+  # TODO: Customize this welcome message
+  customWelcome: "Welcome to LibreChat! Ready to explore AI customization?"
+  
+  # TODO: Control which UI elements are visible
+  modelSelect: true      # Show model selection dropdown
+  parameters: true       # Show temperature, max tokens, etc.
+  multiConvo: true      # Allow multiple conversations
+  
+  # TODO: Add more interface customizations
+  # Uncomment and modify these options:
+  # customName: "My Custom AI Assistant"
+  # customFooter: "Powered by Google Gemini"
+  # showExamples: true
+  # showPersonality: true
+  # navTitle: "My AI Studio"
+
+# TODO: Add custom CSS styling (uncomment to use)
+# customCSS: |
+#   .conversation-header {
+#     background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+#   }
+
+# =================================================================
+# TASK 2: CREATE YOUR PERSONAL AI ASSISTANT
+# TODO: Students create ONE custom preset tailored to their learning style
+# =================================================================
+modelSpecs:
+  list: []
+  # TODO: Students will create ONE personalized preset here
+  # Focus on your academic major and learning preferences
+  
+  # EXAMPLE (commented out - use as reference):
+  # - name: "my-study-buddy"
+  #   label: "📚 My Personal Study Buddy"
+  #   description: "Customized for my learning style and academic focus"
+  #   preset:
+  #     endpoint: "google"        # Choose: "google" or "groq"
+  #     model: "gemini-1.5-flash" # Or groq model like "llama-3.1-70b-versatile"
+  #     maxContextTokens: 40000   # Adjust based on your needs (4K-120K)
+  #     temperature: 0.4          # 0.1-0.9 (lower = focused, higher = creative)
+  #     topP: 0.8                # 0.1-1.0 (controls response diversity)
+  #     systemMessage: "You are my personal tutor for [YOUR MAJOR]. Be encouraging, explain step-by-step, and adapt to my learning style."
+  
+  # ACTIVITY: After creating your preset, you'll complete the "Teach Me Something New" activity
+  # Your AI will teach you a concept from your field and you'll have an extended conversation
+
+# =================================================================
+# TASK 4: WEB SEARCH MCP INTEGRATION
+# TODO: Students enable web search capabilities using MCP servers
+# =================================================================
+
+# STEP 1: TODO - Add agents configuration to your Google endpoint above
+# Add this inside your google endpoint configuration (after the models section):
+#
+#   agents:
+#     disableBuilder: false
+#     capabilities:
+#       - "web_search"  # TODO: Enable web search capability
+#     models:
+#       default: ["gemini-1.5-pro", "gemini-1.5-flash"]
+#     systemMessage: "You are a research assistant with web search capabilities. When users ask questions that require current information, use web search to find accurate, up-to-date answers. Always cite your sources and focus on reliable, authoritative information."
+
+# STEP 2: TODO - Configure MCP servers for web search
+# Uncomment and configure this section:
+# mcpServers:
+#   # Web search using SerpAPI (free tier: 100 searches/month, no credit card)
+#   serpapi-search:
+#     command: "npx"
+#     args: 
+#       - "-y"
+#       - "@kunihiros/google-patents-mcp"
+#     timeout: 30000
+#     initTimeout: 10000
+#     env:
+#       SERPAPI_KEY: "${SERPAPI_KEY}"  # TODO: Add your SerpAPI key to .env
+#     serverInstructions: "Search Google Patents using SerpAPI. This demonstrates MCP web search functionality for students."
+
+# STEP 3: Get your FREE SerpAPI key (no credit card required!)
+# 1. Go to: https://serpapi.com/users/sign_up
+# 2. Create free account with just your email
+# 3. Copy API key from dashboard
+# 4. Add SERPAPI_KEY=your_key_here to your .env file
+# 5. Restart LibreChat: docker compose restart
+#
+# Free tier gives you 100 searches per month - perfect for learning!
+
+# =================================================================
+# ADVANCED CONFIGURATION (Optional)
+# Students can explore these features after completing main tasks
+# =================================================================
+
+# TODO: Uncomment to add rate limiting
+# rateLimits:
+#   google:
+#     requests: 100
+#     interval: "1 hour"
+
+# TODO: Uncomment to add file upload configuration
+# fileConfig:
+#   endpoints:
+#     google:
+#       fileLimit: 5
+#       fileSizeLimit: 10  # MB
+#       supportedMimeTypes: ["image/*", "text/plain"]
+
+# TODO: Uncomment to add conversation logging
+# logging:
+#   conversations: true
+#   level: "info"

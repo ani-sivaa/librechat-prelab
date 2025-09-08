@@ -1,0 +1,43 @@
+{
+  "name": "librechat-prelab",
+  "version": "1.0.0",
+  "description": "LibreChat Customization Prelab - Educational repository for learning AI chat customization",
+  "main": "index.js",
+  "scripts": {
+    "start": "docker compose up -d",
+    "stop": "docker compose down",
+    "restart": "docker compose restart",
+    "logs": "docker compose logs librechat",
+    "reset": "docker compose down -v && docker compose up -d",
+    "setup": "cp .env.example .env && echo 'Please edit .env file with your API keys'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/librechat-prelab.git"
+  },
+  "keywords": [
+    "librechat",
+    "ai",
+    "chatbot",
+    "gemini",
+    "education",
+    "prelab",
+    "customization",
+    "docker"
+  ],
+  "author": "Educational Team",
+  "license": "MIT",
+  "homepage": "https://github.com/your-org/librechat-prelab#readme",
+  "engines": {
+    "node": ">=18.0.0",
+    "docker": ">=20.0.0",
+    "docker-compose": ">=2.0.0"
+  },
+  "devDependencies": {},
+  "dependencies": {},
+  "config": {
+    "librechat_version": "0.7.0",
+    "docker_image": "ghcr.io/danny-avila/librechat-dev:latest",
+    "mongodb_version": "6.0"
+  }
+}

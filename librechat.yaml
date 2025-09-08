@@ -1,0 +1,288 @@
+# =================================================================
+# LIBRECHAT CONFIGURATION - STUDENT PRELAB VERSION
+# =================================================================
+# This file controls ALL aspects of your LibreChat customization
+# Complete Tasks 1-4 by modifying the sections marked with TODO
+# 
+# IMPORTANT REMINDERS:
+# - Use SPACES (not tabs) for indentation
+# - Restart after changes: docker compose restart
+# - Check logs if issues: docker compose logs librechat
+# - Test each task before moving to the next
+# =================================================================
+
+version: 1.2.8
+cache: true
+
+# =================================================================
+# TASK 1: MODEL SELECTION CONTROL (45 minutes)
+# 
+# Here you'll customize which AI models appear in your interface.
+# You'll add custom display names for Google models and configure 
+# Groq for fast responses. Think about what names would make sense
+# for your users.
+# 
+# Google is good for complex reasoning and research tasks.
+# Groq is extremely fast - great for quick coding help.
+# =================================================================
+
+endpoints:
+  # Google Gemini setup
+  google:
+    # This pulls the API key from your .env file
+    # Get yours free at: https://ai.google.dev/
+    apiKey: "${GOOGLE_KEY}"
+    
+    # These are the models that show up in the dropdown
+    models:
+      # TODO TASK 1A: You can remove models you don't want
+      # Available options:
+      # - "gemini-1.5-flash" (fastest, good for most things)
+      # - "gemini-1.5-pro" (slower but higher quality)
+      # - "gemini-1.0-pro" (older but reliable)
+      default: ["gemini-1.5-flash", "gemini-1.5-pro", "gemini-1.0-pro"]
+    
+    # TODO TASK 1B: Uncomment this section and add your own creative names
+    # The displayName is what students see in the interface
+    # customModels:
+    #   - model: "gemini-1.5-flash"
+    #     displayName: "Flash - Your Custom Name Here"
+    #     maxContextTokens: 1000000  # How much conversation it remembers
+    #   - model: "gemini-1.5-pro" 
+    #     displayName: "Pro - Your Custom Name Here"
+    #     maxContextTokens: 2000000  
+    #   - model: "gemini-1.0-pro"
+    #     displayName: "Classic - Your Custom Name Here"
+    #     maxContextTokens: 30720   
+
+    # TODO TASK 4: Web Search Integration (come back to this later)
+    # This lets Google models search the web for current info
+    # agents:
+    #   disableBuilder: false
+    #   capabilities:
+    #     - "web_search"  
+    #   models:
+    #     default: ["gemini-1.5-pro", "gemini-1.5-flash"]  
+    #   systemMessage: "You are a research assistant with web search capabilities. When users ask questions that require current information, use web search to find accurate, up-to-date answers. Always cite your sources."
+    # 
+    # tools:
+    #   - "web_search"  
+
+  # TODO TASK 1C: Add Groq for super fast responses
+  # Uncomment this whole section and customize it:
+  
+  # custom:
+  #   - name: "groq"
+  #     # Get free key at: https://console.groq.com/
+  #     apiKey: "${GROQ_API}"
+  #     baseURL: "https://api.groq.com/openai/v1"
+  #     models:
+  #       # These are all really fast models:
+  #       # - "llama-3.1-70b-versatile" (best quality)
+  #       # - "llama-3.1-8b-instant" (fastest)
+  #       # - "mixtral-8x7b-32768" (good balance)
+  #       default: ["llama-3.1-70b-versatile", "llama-3.1-8b-instant", "mixtral-8x7b-32768"]
+  #       fetch: false  
+  #     titleConvo: true  
+  #     titleModel: "llama-3.1-8b-instant"  
+  #     modelDisplayLabel: "Groq"  
+
+# =================================================================  
+# TASK 3: UI CUSTOMIZATION AND BRANDING (45 minutes)
+# 
+# Make this interface yours. Think about what message you want
+# to show users when they first visit. What should the site be
+# called? What features do your users actually need?
+# =================================================================
+
+interface:
+  # TODO TASK 3A: Write a welcome message that fits your style
+  customWelcome: "Welcome to LibreChat! Ready to explore AI customization?"
+  
+  # TODO TASK 3B: Brand this as your own
+  customName: "Your AI Assistant Name"  
+  customFooter: "Built by Your Name - Add whatever you want here"  
+  navTitle: "Your Site Name"  
+  
+  # TODO TASK 3C: Control what features are visible
+  # Think about what your users actually need to see
+  modelSelect: true        # Show the model picker dropdown
+  parameters: true         # Show temperature and other controls
+  multiConvo: true        # Allow multiple chat tabs
+  showExamples: true      # Show example conversation starters
+  showPersonality: true   # Show preset selector
+  helpAndFaq: true        # Show help docs
+  registration: true      # Let people create accounts
+  preset: true            # Show preset dropdown (you need this for Task 2)
+  bookmarks: true         # Let people bookmark conversations
+  
+  # If you know CSS, you can customize the styling:
+  # customCSS: |
+  #   .conversation-header {
+  #     background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+  #     color: white;
+  #   }
+
+# =================================================================
+# TASK 2: CREATE YOUR PERSONAL AI ASSISTANT (60 minutes)
+# 
+# This is where you build an AI assistant that actually fits
+# how YOU learn. Think about your major, your learning style,
+# whether you like detailed explanations or quick answers.
+# 
+# The systemMessage is really important - that's where you tell
+# the AI how to behave and what kind of help you want.
+# =================================================================
+
+modelSpecs:
+  list:
+    # TODO TASK 2: Build your personal AI assistant
+    # Before you start coding, think about:
+    # - What's your major or main area of study?
+    # - What kind of help do you need most?
+    # - Do you want detailed explanations or quick answers?
+    # - Should responses be creative and flexible, or precise and factual?
+    # - Do you want Google (good for research) or Groq (super fast)?
+    
+    # Here's the template - uncomment and fill it in:
+    # - name: "my-study-assistant"  # This is just an ID, use dashes not spaces
+    #   label: "My Study Assistant"  # This is what shows up in the dropdown
+    #   description: "Custom AI tutor for my coursework"  
+    #   preset:
+    #     # Pick your provider:
+    #     endpoint: "google"  # "google" for research stuff OR "groq" for speed
+    #     
+    #     # Pick your model:
+    #     model: "gemini-1.5-flash"  # or gemini-1.5-pro, gemini-1.0-pro
+    #     # model: "llama-3.1-70b-versatile"  # if you chose groq above
+    #     
+    #     # Memory settings:
+    #     maxContextTokens: 80000    # How much conversation history to remember
+    #                               # More tokens = longer memory but slower
+    #     
+    #     # Personality settings:
+    #     temperature: 0.4          # Lower = more focused, higher = more creative
+    #     topP: 0.8                # Usually keep this around 0.8
+    #     
+    #     # This is the most important part - tell the AI how to help you:
+    #     systemMessage: "You are my personal tutor for [your subject]. I'm studying [your major] and I learn best when [describe your style]. Help me with [specific topics]. Be [encouraging/direct/detailed/etc] and when I'm stuck, [how you want help]."
+
+    # Some examples for different majors:
+    
+    # Computer Science example:
+    # - name: "my-coding-tutor"
+    #   label: "My Coding Tutor"
+    #   description: "Helps with programming assignments and concepts"
+    #   preset:
+    #     endpoint: "groq"  # Fast responses for coding questions
+    #     model: "llama-3.1-70b-versatile"
+    #     maxContextTokens: 80000  
+    #     temperature: 0.2         # Low creativity for precise code help
+    #     topP: 0.8
+    #     systemMessage: "You are my programming tutor. I'm a CS student who learns best with examples and step-by-step explanations. Help me write clean code, understand algorithms, and debug problems. Be patient and explain your reasoning."
+
+    # English/Writing example:
+    # - name: "my-writing-coach"
+    #   label: "My Writing Coach"
+    #   description: "Helps with essays and literary analysis"
+    #   preset:
+    #     endpoint: "google"  # Better for creative and analytical tasks
+    #     model: "gemini-1.5-pro"
+    #     maxContextTokens: 60000  
+    #     temperature: 0.7         # Higher creativity for writing tasks
+    #     topP: 0.9
+    #     systemMessage: "You are my writing coach. Help me brainstorm ideas, improve my writing style, and analyze literature. I like detailed feedback and creative suggestions. Push me to think critically and express ideas clearly."
+
+    # Pre-med example:
+    # - name: "my-med-tutor"
+    #   label: "My Medical Study Partner"
+    #   description: "Helps with anatomy, physiology, and medical concepts"
+    #   preset:
+    #     endpoint: "google"  
+    #     model: "gemini-1.5-flash"
+    #     maxContextTokens: 50000
+    #     temperature: 0.3         # Lower creativity for medical accuracy
+    #     topP: 0.8
+    #     systemMessage: "You are my medical study partner. Help me learn anatomy, physiology, and medical terminology. Create mnemonics, explain complex processes step-by-step, and quiz me on important concepts. Always prioritize accuracy over creativity."
+
+# =================================================================
+# TASK 4: WEB SEARCH INTEGRATION (60 minutes)
+# 
+# This adds real-time web search to your Google models. Pretty cool
+# feature that lets your AI find current information instead of being
+# stuck with old training data.
+# 
+# Note: Only works with Google models. Groq is optimized for speed,
+# not for connecting to external tools.
+# =================================================================
+
+# TODO TASK 4: Set up web search capabilities
+# First, get your free SerpAPI key:
+# 1. Go to https://serpapi.com/users/sign_up
+# 2. Sign up with just your email (no credit card needed)
+# 3. Copy the API key from your dashboard
+# 4. Add SERPAPI_KEY=your_key_here to your .env file
+# 5. Uncomment the section below
+
+# mcpServers:
+#   # This connects to SerpAPI for web searching
+#   serpapi-search:
+#     command: "npx"  
+#     args: 
+#       - "-y"  
+#       - "@kunihiros/google-patents-mcp"  
+#     timeout: 30000      
+#     initTimeout: 10000  
+#     env:
+#       SERPAPI_API_KEY: "${SERPAPI_KEY}"  
+#     serverInstructions: "Search the web using SerpAPI. Focus on finding reliable, recent sources and provide citations for any information found."
+
+# Don't forget to also uncomment the agents section in the Google configuration above!
+# After you do both, restart with: docker compose restart
+# Test it by asking about recent news or current events
+
+# =================================================================
+# OPTIONAL ADVANCED STUFF
+# =================================================================
+
+# Rate limiting (prevents API overuse):
+# rateLimits:
+#   google:
+#     requests: 60      
+#     interval: "1 hour"  
+
+# File uploads (let users upload documents):
+# fileConfig:
+#   endpoints:
+#     google:
+#       fileLimit: 10              
+#       fileSizeLimit: 25          # MB
+#       supportedMimeTypes: 
+#         - "image/*"              
+#         - "text/plain"           
+#         - "application/pdf"      
+
+# Conversation logging:
+# logging:
+#   conversations: true   
+#   level: "info"        
+
+# =================================================================
+# QUICK CHECKLIST FOR COMPLETION
+# =================================================================
+# Task 1: [ ] Custom Google model names added
+#         [ ] Groq configuration working
+#         [ ] Can switch between providers
+# 
+# Task 2: [ ] Personal AI assistant created
+#         [ ] System message reflects your needs
+#         [ ] Tested with actual study questions
+# 
+# Task 3: [ ] Welcome message customized
+#         [ ] Branding added (name, footer)
+#         [ ] UI features configured properly
+# 
+# Task 4: [ ] SerpAPI key added to .env
+#         [ ] Web search working
+#         [ ] Tested with current events questions
+# =================================================================
